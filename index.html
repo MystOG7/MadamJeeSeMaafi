@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Madam Jee - Special Apology</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a0033 0%, #2d004d 50%, #1a0033 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: rgba(168, 85, 247, 0.5);
+            border-radius: 50%;
+            animation: float 15s infinite;
+            box-shadow: 0 0 10px rgba(168, 85, 247, 0.8);
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Page Transitions */
+        .page {
+            display: none;
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            padding: 20px;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .page.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(168, 85, 247, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(168, 85, 247, 0.8), 0 0 60px rgba(236, 72, 153, 0.4); }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.1); }
+        }
+
+        @keyframes floatUp {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 
+                        inset 0 0 20px rgba(168, 85, 247, 0.1);
+            animation: slideIn 0.6s ease-out, glow 3s ease-in-out infinite;
+        }
+
+        .question-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #e9d5ff;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px rgba(168, 85, 247, 0.8);
+            animation: floatUp 3s ease-in-out infinite;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
+            position: relative;
+            overflow: hidden;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.6);
+        }
+
+        .btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #a855f7;
+            color: #e9d5ff;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(168, 85, 247, 0.2);
+        }
+
+        /* Rose Animation */
+        .rose-container {
+            display: none;
+            animation: heartbeat 2s ease-in-out infinite;
+            margin: 20px 0;
+        }
+
+        .rose {
+            font-size: 8rem;
+            filter: drop-shadow(0 0 30px rgba(236, 72, 153, 0.8));
+            animation: floatUp 2s ease-in-out infinite;
+        }
+
+        /* Message Reveal */
+        .message-box {
+            display: none;
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.2) 0%, rgba(236, 72, 153, 0.2) 100%);
+            border: 2px solid rgba(168, 85, 247, 0.5);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 20px;
+            max-width: 500px;
+            animation: slideIn 0.8s ease-out;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            animation: shimmer 3s infinite;
+        }
+
+        .message-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: #fce7f3;
+            line-height: 1.8;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .heart {
+            color: #ec4899;
+            display: inline-block;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkle 2s linear infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .question-text { font-size: 1.8rem; }
+            .glass-card { padding: 25px; margin: 10px; }
+            .btn { padding: 12px 30px; font-size: 1rem; }
+            .rose { font-size: 6rem; }
+            .message-text { font-size: 1.2rem; }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .fade-enter {
+            animation: fadeEnter 0.5s ease-in-out;
+        }
+
+        @keyframes fadeEnter {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Page 1 -->
+    <div class="page active" id="page1">
+        <div class="glass-card">
+            <h1 class="question-text">Madam Jee,<br>Apne Jhoru ke Ghulam ko<br>maaf kardijiye? 🙏</h1>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 15px;">
+                <button class="btn" onclick="goToPage(2)">Sochungi 💭</button>
+                <button class="btn btn-secondary" onclick="goToPage(2)">Nahi Karna ❌</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 2 -->
+    <div class="page" id="page2">
+        <div class="glass-card">
+            <h1 class="question-text">Areyy Madam Jee,<br>hum apke paoo parte<br>pighal jayie hum par! 🥺</h1>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 15px;">
+                <button class="btn" onclick="goToPage(3)">Accha chalo thik ✨</button>
+                <button class="btn btn-secondary" onclick="goToPage(3)">Nahi Karna ❌</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 3 -->
+    <div class="page" id="page3">
+        <div class="glass-card">
+            <h1 class="question-text" style="font-size: 2rem;">Madam Jee,<br>hum se raha nahi jati<br>ap hame maaf kardeti<br>habibi humara dil khush hojati! 💜</h1>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 15px;">
+                <button class="btn" onclick="goToPage(4)" style="background: linear-gradient(135deg, #ec4899 0%, #a855f7 100%);">
+                    Kardiya Maaf Habibi 💕
+                </button>
+                <button class="btn btn-secondary" onclick="goToPage(5)">
+                    No Habibi 😔
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 4 - Yes Path (Kardeti Habibi) -->
+    <div class="page" id="page4">
+        <div class="glass-card" style="text-align: center;">
+            <div class="rose-container" id="rose4" style="display: block;">
+                <div class="rose">🌹</div>
+            </div>
+            <button class="btn" id="revealBtn4" onclick="revealMessage(4)" style="margin-top: 20px;">
+                Reveal Msg 💌
+            </button>
+            <div class="message-box" id="message4">
+                <p class="message-text">
+                    Asli phool toh chand dino mein murjha jate hai<br>
+                    isliye meri pyari si Hayati ke liye<br>
+                    main yeh digital phool laya hu..<br>
+                    jo mere pyaar ki tarah hamesha<br>
+                    fresh aur khile rahenge <span class="heart">❤️</span><br><br>
+                    Mujhe pata hai ap bohot strong ho<br>
+                    aur life ki har tension ka dat kar<br>
+                    muqabla karte ho.<br><br>
+                    Main bas yeh yaad dilana chahta tha<br>
+                    ki ap meri top priority h<br>
+                    aaj bhi aur hamesha bhi.<br><br>
+                    <span style="font-size: 2rem; color: #fbbf24;">I love you! ✨</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 5 - No Path (No Habibi) -->
+    <div class="page" id="page5">
+        <div class="glass-card" style="text-align: center;">
+            <h2 class="question-text" style="font-size: 2rem; animation: none; margin-bottom: 20px;">
+                Hum Bhi Haar ni manege<br>
+                jab takh hamari jaan<br>
+                hame maaf ni karegi 😼
+            </h2>
+            <button class="btn" id="nextBtn5" onclick="showRose5()" style="margin-bottom: 20px;">
+                Next ➡️
+            </button>
+            <div class="rose-container" id="rose5">
+                <div class="rose">🌹</div>
+            </div>
+            <button class="btn" id="revealBtn5" onclick="revealMessage(5)" style="display: none; margin-top: 20px;">
+                Reveal Msg 💌
+            </button>
+            <div class="message-box" id="message5">
+                <p class="message-text">
+                    Asli phool toh chand dino mein murjha jate hai<br>
+                    isliye meri pyari si Hayati ke liye<br>
+                    main yeh digital phool laya hu..<br>
+                    jo mere pyaar ki tarah hamesha<br>
+                    fresh aur khile rahenge <span class="heart">❤️</span><br><br>
+                    Mujhe pata hai ap bohot strong ho<br>
+                    aur life ki har tension ka dat kar<br>
+                    muqabla karte ho.<br><br>
+                    Main bas yeh yaad dilana chahta tha<br>
+                    ki ap meri top priority h<br>
+                    aaj bhi aur hamesha bhi.<br><br>
+                    <span style="font-size: 2rem; color: #fbbf24;">I love you! ✨</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                particle.style.width = (Math.random() * 10 + 5) + 'px';
+                particle.style.height = particle.style.width;
+                container.appendChild(particle);
+            }
+        }
+
+        // Page navigation
+        function goToPage(pageNum) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show target page with animation
+            const targetPage = document.getElementById('page' + pageNum);
+            targetPage.classList.add('active');
+            targetPage.style.animation = 'none';
+            setTimeout(() => {
+                targetPage.style.animation = 'fadeIn 0.8s ease-in-out';
+            }, 10);
+
+            // Add sparkle effects on transition
+            createSparkles();
+        }
+
+        // Show rose for page 5 (No Habibi path)
+        function showRose5() {
+            const rose = document.getElementById('rose5');
+            const nextBtn = document.getElementById('nextBtn5');
+            const revealBtn = document.getElementById('revealBtn5');
+            
+            rose.style.display = 'block';
+            rose.style.animation = 'heartbeat 2s ease-in-out infinite, fadeEnter 0.8s ease-out';
+            nextBtn.style.display = 'none';
+            revealBtn.style.display = 'inline-block';
+            revealBtn.style.animation = 'pulse 2s infinite';
+            
+            createSparkles();
+        }
+
+        // Reveal message
+        function revealMessage(pageNum) {
+            const messageBox = document.getElementById('message' + pageNum);
+            const revealBtn = document.getElementById('revealBtn' + pageNum);
+            
+            messageBox.style.display = 'block';
+            revealBtn.style.display = 'none';
+            
+            // Scroll to message
+            setTimeout(() => {
+                messageBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+            
+            // Create extra sparkles
+            for (let i = 0; i < 20; i++) {
+                setTimeout(createSparkles, i * 100);
+            }
+        }
+
+        // Create sparkle effects
+        function createSparkles() {
+            const colors = ['#a855f7', '#ec4899', '#fbbf24', '#ffffff'];
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'sparkle';
+                    sparkle.style.left = Math.random() * window.innerWidth + 'px';
+                    sparkle.style.top = Math.random() * window.innerHeight + 'px';
+                    sparkle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    sparkle.style.boxShadow = `0 0 10px ${sparkle.style.background}`;
+                    document.body.appendChild(sparkle);
+                    
+                    setTimeout(() => sparkle.remove(), 2000);
+                }, i * 50);
+            }
+        }
+
+        // Initialize
+        window.onload = function() {
+            createParticles();
+            
+            // Add mouse move effect
+            document.addEventListener('mousemove', (e) => {
+                if (Math.random() > 0.95) {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'sparkle';
+                    sparkle.style.left = e.pageX + 'px';
+                    sparkle.style.top = e.pageY + 'px';
+                    sparkle.style.background = '#a855f7';
+                    document.body.appendChild(sparkle);
+                    setTimeout(() => sparkle.remove(), 1000);
+                }
+            });
+        };
+
+        // Prevent zoom on double tap for mobile
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', (e) => {
+            const now = Date.now();
+            if (now - lastTouchEnd <= 300) {
+                e.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+    </script>
+</body>
+</html>
